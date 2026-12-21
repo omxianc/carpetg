@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<widget xmlns   = "http://www.w3.org/ns/widgets"
+    xmlns:gap   = "http://phonegap.com/ns/1.0"
+    id          = "com.phonegap.omxiacarpet"
+    versionCode = "10"
+    version     = "0.5.7" >
+
+<!-- versionCode is optional and Android only -->
+
+  <name>Omxicarapet generator</name>
+
+  <description>
+      This thing generates some carpets in fractal Sierpinsky style
+  </description>
+
+  <author href="http://omxicarpet.000webhostapp.com/" email="omx408@gmail.com">
+      Omxian
+  </author>
+
+</widget>

@@ -26,7 +26,7 @@
 	
 
 
-var inlenga = document.getElementById('le').value;//получение ширины массива(длинна начального массива)
+var inlenga = document.getElementById('le').value;
 
 for (var i = 0; i < inlenga; i++) {//fnum заполняется нулями
 	fnum[i] = 0;	
@@ -67,8 +67,8 @@ function myFunction(sp){
 	st = document.getElementById('structure').value;//структура, калейдоскопическая форма отображения ковра
 	in_leng = document.getElementById('le').value;//длинна ряда, шинрина width матрицы
 	in_iter = document.getElementById('it').value;//высота матрицы или колличество итераций-рядов
-	canvas.width = in_leng;//задаем ширину канваса значение копируем из размера массива
-	canvas.height = in_iter;//задаем высоту канваса, так же
+	canvas.width = in_leng;//задаем ширину канваса
+	canvas.height = in_iter;//задаем высоту канваса
 	
 	
 
@@ -79,44 +79,38 @@ function myFunction(sp){
 		dm = 1;
 	}else if (st === "mstar"){
 		dm = 2;
-		canvas.width = in_leng-1;
-		canvas.height = in_iter-1;
+		canvas.width = in_leng-size;
+		canvas.height = in_iter-size;
 	}else if (st === "mr2"){
 		dm =2;
 	}else if (st === "mstar2"){
 		dm = 2;
-		canvas.width = in_leng-1;
-		canvas.height = in_iter-1;
+		canvas.width = in_leng-size;
+		canvas.height = in_iter-size;
 	}else if (st === "mstar3"){
 		dm = 2;
-		canvas.width = in_leng-1;
-		canvas.height = in_iter-1;
+		canvas.width = in_leng-size;
+		canvas.height = in_iter-size;
 	}else if (st === "carpetx"){
 		dm = 2;
 	}else if (st === "cx_star"){
 		dm = 4;
-		canvas.width = in_leng-3;
-		canvas.height = in_iter-3;
+		canvas.width = in_leng-3*size;
+		canvas.height = in_iter-3*size;
 	}else if (st === "cx_flower"){
 		dm = 4;
-		canvas.width = in_leng-3;
-		canvas.height = in_iter-3;
+		canvas.width = in_leng-3*size;
+		canvas.height = in_iter-3*size;
 	}else if (st === "cx_rose"){
 		dm = 4
-		canvas.width = in_leng-3;
-		canvas.height = in_iter-3;
+		canvas.width = in_leng-3*size;
+		canvas.height = in_iter-3*size;
 	}else{
 		dm = 1;//for original
 	}
 
-	//коррекция бага нечетности
-	var cr = 0;//0-коррекция отключена,1-включена.
-	if (in_leng % 2 == 0){
-		leng = in_leng/dm;//если стоковая ширина чётная, то в leng передается без изменений
-	}else{
-		leng = (in_leng-cr)/dm;//если стоковая ширина нечетная, leng уменьшается на cr до четного значения
-	}
-	iter = in_iter/dm;
+	leng = Math.floor(in_leng/(dm*size));
+	iter = Math.floor(in_iter/(dm*size));
 
 	var last_element = leng-1;
 	document.getElementById("max_element").innerHTML = "Last element #: "+last_element;
@@ -126,43 +120,12 @@ function myFunction(sp){
    		return Math.floor(Math.random() * (max - min)) + min;
 	}
 
-	//ф. для чтения числового массива из файла
-	function readfrom(textfile){	
-			var amp = document.getElementById('amp').value;
-			function getXmlHttp() {
-			    var xmlhttp;
-			    try {
-			        xmlhttp = new ActiveXObject("Msxml2.XMLHTTP");
-			    } catch (e) {
-			        try {
-			            xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");
-			        } catch (E) {
-			            xmlhttp = false;
-			        }
-			    }
-			    if (!xmlhttp && typeof XMLHttpRequest != 'undefined') {
-			        xmlhttp = new XMLHttpRequest();
-			    }
-			    return xmlhttp;
-			}
-
-			(function () {
-				
-			    var xmlhttp = getXmlHttp();
-			    xmlhttp.open('GET', textfile, false);
-			    xmlhttp.send(null);
-			    if (xmlhttp.status == 200) {
-			        var response = xmlhttp.responseText;
-			        //alert(response);
-			        //var via = document.getElementById("mv").value;
-			        for (var i = 0; i < leng; i++) {
-			        	
-						fnum[i] = Math.pow(response[i],amp);
-
-					}
-			    }
-			    //document.getElementById("info").innerHTML = response;
-			})();
+	//заполнение исходного массива цифрами числа Pi
+	function readPiDigits(){
+		var amp = document.getElementById('amp').value;
+		for (var i = 0; i < leng; i++) {
+			fnum[i] = Math.pow(piDigits[i],amp);
+		}
 	}
 
 
@@ -180,7 +143,6 @@ function myFunction(sp){
 				fnum[i] = getRandomInt(mn,mx)/strange;//fill fnum with random things
 			}
 			//document.getElementById("infolog").innerHTML = fnum;//masive state
-
 		}else if(sp === 012){//custom
 			fnum = cfnum;
 			//document.getElementById("infolog").innerHTML = fnum;//masive state
@@ -188,7 +150,7 @@ function myFunction(sp){
 			
 			
 		}else if(sp === 110){//digits of pi
-			readfrom('pi3n.txt');//читаем массив числа "пи" из файла
+			readPiDigits();
 			//document.getElementById("infolog").innerHTML = fnum;//masive state
 
 			
@@ -679,23 +641,23 @@ function myFunction(sp){
 				var dp = fnexm[j][i];
 
 				function cfR(st){
-					var mleng = iter-1;
+					var mleng = (iter-1)*size;
 					if (st === "mr"){//mirrors
-						var lisizex = leng*2-(1+i*size);
-						var ljsy = iter*2-(1+j*size);
+						var lisizex = leng*2*size-(size+i*size);
+						var ljsy = iter*2*size-(size+j*size);
 						c.fillRect(i*size, j*size, 1*size, 1*size);
 						c.fillRect(lisizex, j*size, 1*size, 1*size);
 						c.fillRect(lisizex, ljsy, 1*size, 1*size);
 						c.fillRect(i*size, ljsy, 1*size, 1*size);
 					}else if(st === "mr2"){
-						var lisizex2 = leng*1-(1+i*size);
-						var ljsy2 = iter*2-(1+j*size);
+						var lisizex2 = leng*size-(size+i*size);
+						var ljsy2 = iter*2*size-(size+j*size);
 
 						c.fillRect(lisizex2, j*size, 1*size, 1*size);
-						c.fillRect(leng+i*size, j*size, 1*size, 1*size);
+						c.fillRect(leng*size+i*size, j*size, 1*size, 1*size);
 						
 						c.fillRect(lisizex2, ljsy2, 1*size, 1*size);
-						c.fillRect(leng+i*size, ljsy2, 1*size, 1*size);
+						c.fillRect(leng*size+i*size, ljsy2, 1*size, 1*size);
 
 					}else if(st === "mr45"){
 						
@@ -994,14 +956,6 @@ function myFunction(sp){
 function myFnexfunction(sp){
 
 	//loading();
-	// var itc = 1;
-	// var itcc = document.getElementById('itcicle').value;
-
-	// if (spradio_mask.checked){
-	// 	itc = itcc;
-	// }else{
-	// 	itc = 1;
-	// }
 
 	var itc = document.getElementById('itcicle').value;
 	for(var mfc=0; mfc<itc; mfc++){
@@ -1084,15 +1038,23 @@ function ilang(languaga){
 
 }
 
-ilang(2);
 
-
-function download(){
-        var download = document.getElementById("download");
-        var image = document.getElementById("canvas").toDataURL("image/png")
-                    .replace("image/png", "image/octet-stream");
-        download.setAttribute("href", image);
-
+function downloadCanvas(){
+	document.getElementById("canvas").toBlob(function(blob){
+		if (!blob) {
+			return;
+		}
+		var url = URL.createObjectURL(blob);
+		var link = document.createElement("a");
+		link.href = url;
+		link.download = "carpet.png";
+		document.body.appendChild(link);
+		link.click();
+		link.remove();
+		setTimeout(function(){
+			URL.revokeObjectURL(url);
+		}, 1000);
+	}, "image/png");
 }
 	
 
